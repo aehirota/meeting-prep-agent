@@ -1,0 +1,75 @@
+# Meeting Prep Agent configuration.
+# All architectural constants live here. Edit with intent.
+
+# ─── Brief contract (code-clamped at compile time) ────────
+brief:
+  # Length window — outside this range, compiler raises LengthClampFailed.
+  # Same pattern as blog-autopilot length compliance.
+  min_words: 350
+  max_words: 650
+  # Brief sections: keys are the §-numbers in the contract.
+  # Critic checks all required sections are present and substantive.
+  required_sections:
+    - header        # §1 — auto from input
+    - icp_fit       # §3 — from ARA
+    - why_now       # §4 — from SM
+    - talking_points # §5 — synthesized; exactly 3
+    - objections    # §6 — synthesized; 2-3 with response stubs
+    - open_with     # §7 — synthesized; single sentence
+  optional_sections:
+    - last_touch    # §2 — only if prior_context provided
+  talking_points_count: 3
+  objections_min: 2
+  objections_max: 3
+
+# ─── Sibling composition ──────────────────────────────────
+composition:
+  ara:
+    # Path comes from env (ARA_REPO_PATH); see .env.example.
+    # Pinned tag — bump only after validating the new schema.
+    pinned_tag: v1.1.0
+    schema_version_expected: "1.0"
+    timeout_seconds: 180        # ARA typical wall-clock 60-120s; cushion to 180
+  sm:
+    pinned_tag: v1.1.0
+    schema_version_expected: "1.0"
+    timeout_seconds: 120        # SM single-domain ~30-60s
+    # --dry-run is implied by --json but be explicit to prevent accidental email.
+    extra_args: ["--dry-run"]
+
+# ─── Cost discipline (code-enforced clamp) ────────────────
+budget:
+  per_brief_cap_usd: 0.50
+  # Composition costs typically ~$0.40-0.45 (ARA $0.30 + SM $0.10 + MPA synth $0.05).
+
+# ─── Models ───────────────────────────────────────────────
+models:
+  # Sonnet for synthesis — user-facing reasoning over composed evidence.
+  synthesizer: claude-sonnet-4-6
+  # Sonnet for critic — needs to reason about provenance + actionability.
+  critic: claude-sonnet-4-6
+  # Haiku for any future extraction/normalization nodes (matches SM/ARA pattern).
+  extractor: claude-haiku-4-5-20251001
+
+# ─── Critic thresholds (hard gates) ───────────────────────
+critic:
+  # All 5 dims must be >= this. Two of them (evidence_traceable + length_compliance
+  # + talking_point_provenance) are code-enforced clamps — they're 0 or 10.
+  min_per_dimension: 7
+  min_evidence_traceable: 10
+  min_talking_point_provenance: 10
+  min_length_compliance: 10
+  # Critic-driven re-fire ceiling: synth retries at most once on a critic gap.
+  max_retries: 1
+
+# ─── Channels ─────────────────────────────────────────────
+output:
+  briefs_dir: outputs/briefs
+  samples_dir: outputs/samples
+  replays_dir: outputs/replays
+  # Email is V1.1; skip for V1.
+  email_enabled: false
+
+# ─── Logging ──────────────────────────────────────────────
+logging:
+  runs_dir: .tmp/runs

@@ -1,0 +1,14 @@
+.env
+outputs/briefs/*
+!outputs/briefs/.gitkeep
+outputs/samples/*
+!outputs/samples/.gitkeep
+outputs/replays/*
+!outputs/replays/.gitkeep
+.tmp/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
