@@ -84,15 +84,22 @@ Every quote in §4 was verified verbatim against its live source URL by the `evi
 | [signal-monitor](https://github.com/aehirota/signal-monitor) | When to act | JSON via `python run.py --only <domain> --json` |
 | **meeting-prep-agent** (this repo) | What to say | Markdown + JSON sidecar via `python run.py <input.yaml>` |
 
+And the **discipline layer** above the trilogy:
+
+| Repo | Role |
+|---|---|
+| [eval-watch](https://github.com/aehirota/eval-watch) | How do you know your agents — all of them — are right? Monthly GH Actions cron wraps each sibling's existing eval via subprocess adapter; regression gate vs anchored baseline; STATUS.md auto-committed to the repo. ~$30/year ops cost. |
+
 Three MIT repos. Three architecturally-coherent state machines. One thesis: **code-enforced rules over prompt-asked-nicely rules**, critic-driven self-correction, modular composition through stable CLI contracts.
 
-The trilogy demonstrates the same pattern five times across the three repos:
+The trilogy + discipline layer demonstrates the same pattern six times across the four repos:
 
 1. Disqualifier clamp (ARA)
 2. Length compliance (sister project — autonomous blog autopilot)
 3. Three clamps in SM (evidence_traceable, spend_cap, identity_key dedup)
 4. Concurrency clamp in SM's runtime
 5. Four clamps + sequential composition in MPA
+6. Eval discipline enforced in CI (eval-watch)
 
 Not a one-shot — a way of thinking that shows up across surfaces.
 
