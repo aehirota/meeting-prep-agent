@@ -1,0 +1,12 @@
+# Public sample input — Anthropic first-touch discovery call.
+# Aspirational: this brief demonstrates MPA's output on a Phase A target
+# where Anderson would be pitching consulting-grade agentic GTM build
+# capacity into the GTM team. The role-title is generic ("Head of GTM
+# Strategy & Operations") because publishing a real exec name as a hypothetical
+# meeting attendee crosses into LinkedIn-spam territory; the actual rep would
+# tailor at booking time.
+name: "Head of GTM Strategy & Operations"
+company: "anthropic.com"
+meeting_datetime: "2026-06-24T10:00:00-08:00"
+meeting_type: "discovery"
+role: "Head of GTM Strategy & Operations"

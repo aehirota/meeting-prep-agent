@@ -36,7 +36,11 @@ composition:
   sm:
     pinned_tag: v1.1.0
     schema_version_expected: "1.0"
-    timeout_seconds: 120        # SM single-domain ~30-60s
+    # SM single-domain wall-clock is 30-60s under quiet conditions, but the
+    # composition pattern means MPA invokes SM right after ARA, when the
+    # Anthropic Tier 1 per-minute budget may be partially burned. SDK retries
+    # with exponential backoff eat wall-clock; 300s buffers for ~2 retry waves.
+    timeout_seconds: 300
     # --dry-run is implied by --json but be explicit to prevent accidental email.
     extra_args: ["--dry-run"]
 

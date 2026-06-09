@@ -1,0 +1,9 @@
+# Public sample input — Vercel first-touch discovery call.
+# Aspirational: this brief demonstrates MPA's output quality on the same
+# target the Account Research Agent uses as a Tier-1 ICP golden (Series F
+# with a hybrid disqualifier override per ARA's case study #9).
+name: "Lindsey Grosser"
+company: "vercel.com"
+meeting_datetime: "2026-06-23T11:00:00-07:00"
+meeting_type: "discovery"
+role: "COO"

@@ -1,0 +1,10 @@
+# Public sample input — Retool first-touch discovery call.
+# Aspirational: this brief is generated to demonstrate MPA's output quality
+# on a Phase A target Anderson is positioning toward. The meeting itself is
+# not scheduled; the brief is published as portfolio artifact, not pre-meeting
+# prep.
+name: "Jonathan Krangel"
+company: "retool.com"
+meeting_datetime: "2026-06-23T14:00:00-07:00"
+meeting_type: "discovery"
+role: "Head of RevOps"

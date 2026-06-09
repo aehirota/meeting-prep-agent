@@ -2,20 +2,41 @@
 LangGraph wiring for the meeting-prep-agent state machine.
 
 Flow:
-    START
-      v
-    parallel super-step: {loader, invoke_ara, invoke_sm}
-      v
-    synthesizer
-      v
-    critic
-      v
-    [score < threshold AND iter < max_retries] -> synthesizer (re-fire with hint)
-    [else] -> compiler -> END
+    START -> loader -> invoke_ara -> invoke_sm -> synthesizer -> critic
+                                                                    |
+              compiler <- [pass]                                    |
+                |        [fail AND iter < max_retries] -> synthesizer
+                v
+               END
 
-Mirrors signal-monitor's parallel-producer + critic-gap-routing pattern at
-the composition layer. Day 1 ships the wiring with a stub synthesizer + stub
-critic; Day 2 replaces them with the real implementations.
+# Sequential composition (architectural decision, not a hack)
+
+ARA and SM each fan out their OWN parallel super-steps internally — ARA's
+{scraper, web_enricher} → {icp_extractor, gtm_maturity}; SM's six producers.
+Firing ARA + SM concurrently — even via the LangGraph parallel super-step —
+means up to 10+ concurrent Anthropic API calls in the first minute.
+
+On Anthropic Tier 1 (50k Haiku input-tokens/min, 30k Sonnet input-tokens/min),
+this reliably triggers 429s during the Haiku extractor pass. Even sequential-
+with-loader-parallel had a topology bug: mixing Send-dispatched and static-
+edge predecessors caused synthesizer to fire before invoke_sm completed.
+
+Going fully sequential is the right call: loader → ARA → SM → synth. Total
+wall-clock ~3 minutes; deterministic; respects rate limits without operator
+intervention. Loader's parallelism saved <5 seconds and added topology
+fragility.
+
+This is the same code-over-prompt pattern applied to rate limits:
+- account-research-agent: SDK-layer max_retries + concurrency semaphore
+- signal-monitor:          threading.BoundedSemaphore clamp
+- meeting-prep-agent:      graph-layer serial composition
+
+Different scope (intra-process vs. inter-subprocess), same architectural
+commitment: rate limits are enforced in code, not in operator prudence.
+
+On Tier 2+ this could be parallelized again — but the cost of running serially
+is small enough that "leave it sequential and bump max_retries" is the
+likely play even after upgrade.
 """
 
 from __future__ import annotations
@@ -25,9 +46,6 @@ from langgraph.types import Send
 
 from nodes import compiler, critic, invoke_ara, invoke_sm, loader, synthesizer
 from state import MeetingPrepState
-
-
-PARALLEL_COMPOSITION = ["loader", "invoke_ara", "invoke_sm"]
 
 
 def _hint_for_synthesizer(state: MeetingPrepState) -> str | None:
@@ -59,15 +77,12 @@ def build(config: dict):
     g.add_node("critic", critic.run)
     g.add_node("compiler", compiler.run)
 
-    # START fans out the parallel composition super-step.
-    def route_from_start(_state):
-        return [Send(n, _state) for n in PARALLEL_COMPOSITION]
-
-    g.add_conditional_edges(START, route_from_start)
-
-    # All three composition nodes converge into synthesizer.
-    for n in PARALLEL_COMPOSITION:
-        g.add_edge(n, "synthesizer")
+    # Fully sequential composition: START → loader → ARA → SM → synthesizer.
+    # Rate-limit-safe and deterministic; see module docstring for trade-offs.
+    g.add_edge(START, "loader")
+    g.add_edge("loader", "invoke_ara")
+    g.add_edge("invoke_ara", "invoke_sm")
+    g.add_edge("invoke_sm", "synthesizer")
 
     g.add_edge("synthesizer", "critic")
 

@@ -30,12 +30,14 @@ Same architectural pattern across all three: LangGraph state machine, critic-dri
 
 ## Status
 
-V1 in development. Tag `v1.0` ships when all five gates pass:
-1. 6/6 Tier 1 goldens green in CI
-2. Tier 2 live smoke passes against ≥1 public sample
-3. 3/3 Tier 3 replay scorings published in `outputs/replays/`
-4. README + KNOWN_ISSUES + tool page live
-5. Public sample briefs (Vercel, Retool, Anthropic) published in `outputs/samples/`
+V1 in development. Tag `v1.0` ships when all four gates pass:
+1. 6/6 Tier 1 offline goldens green in CI (✓ — Day 2)
+2. Tier 2 live smoke passes against ≥1 public sample (Day 3)
+3. Public sample briefs (Vercel, Retool, Anthropic) published in `outputs/samples/` (Day 3)
+4. README + KNOWN_ISSUES + tool page live (Day 3)
+
+Tier 3 replay scoring (originally planned) is **not shipped in V1** —
+see [KNOWN_ISSUES.md](KNOWN_ISSUES.md) for the explicit rationale.
 
 ## License
 

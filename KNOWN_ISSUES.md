@@ -26,10 +26,37 @@ Tier 1 offline goldens green in CI. Day 3 adds Tier 2 (live smoke) and Tier 3
 | Clamp 4: `spend_cap` | **Real** — `SpendTracker` charges optimistically (Day 2) |
 | Tier 1 eval suite (6 goldens — 3 replays + 3 edge cases) | **Real** — 22/22 tests pass in 180ms; the hallucinated-quote test confirms the clamp clamps (Day 2) |
 | Tier 1 public sample fixtures (Vercel/Retool/Anthropic) | Not implemented; rolled into Tier 2 live smoke instead — fixturing live LLM output for goldens is high-maintenance with low signal-over-Tier-2 |
-| Tier 2 live smoke | Not implemented (Day 3) |
-| Tier 3 replay scoring | Not implemented (Day 3) |
+| Tier 2 live smoke | Implemented Day 3 — full pipeline run against Retool + Vercel + Anthropic; briefs published in `outputs/samples/` |
+| Tier 3 replay scoring | **Not shipped in V1.** Rationale below. |
 
 `v1.0` ships only when all five gates pass — see [README.md](README.md).
+
+## Tier 3 replay scoring — why it's not in V1
+
+The original V1 plan included Tier 3: run MPA against three historical
+engagements (Bellwether Coffee, Felipe @ Revert, Saída de Emergência) where
+Anderson was in the room, then score the generated brief against actual call
+recall on a 5-dimension rubric (signal accuracy, talking point landing,
+objection prediction, open line, miss list).
+
+**Why it's not shipped:** Anderson doesn't have written notes or transcripts
+from those engagements at sufficient depth to do a credible
+predicted-vs-actual comparison months after the fact. Forcing memo-writing
+from fuzzy recall would produce low-signal scores that wouldn't hold up as
+portfolio artifact. Better to disclose the gap than fake the data.
+
+**What stands in for it:**
+- The three replay fixtures remain in `evals/fixtures/` as Tier 1 goldens —
+  they exercise the clamps against realistic content, just without the
+  predicted-vs-actual comparison.
+- Live samples on Vercel, Retool, and Anthropic (Anderson's actual Phase A
+  targets) are published in `outputs/samples/` — these are forward-looking
+  briefs where brief quality stands on its own merit, no comparison required.
+
+**What this gives up:** the "predicted vs actual" portfolio narrative is the
+strongest version of the case study. V1 ships without it. A future V2 with
+Anderson's then-current pipeline + real notes from the moment could revisit
+this if the proof becomes load-bearing for a specific Phase A loop.
 
 ## Deferred to V1.1
 
