@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-06-09T12-51-53Z",
+  "input": {
+    "name": "Jonathan Krangel",
+    "company": "retool.com",
+    "meeting_datetime": "2026-06-23T14:00:00-07:00",
+    "meeting_type": "discovery",
+    "role": "Head of RevOps",
+    "prior_context_file": null
+  },
+  "evidence": [
+    {
+      "id": "icp_1",
+      "kind": "icp",
+      "summary": "ICP fit: 4.5 (Series C (post-2022, estimated $120M ARR as of Oct 2025) \u00b7 B2B SaaS - enterprise app platform / low-code tooling)",
+      "quote": null,
+      "source_url": null,
+      "extra": {
+        "score": 4.5,
+        "stage_guess": "Series C (post-2022, estimated $120M ARR as of Oct 2025)",
+        "sector_guess": "B2B SaaS - enterprise app platform / low-code tooling",
+        "disqualifiers_hit": [],
+        "override_reasoning": ""
+      }
+    },
+    {
+      "id": "icp_2",
+      "kind": "icp",
+      "summary": "Pitch hook: Hiring first dedicated GTM Engineer \u2014 offer RevOps stack audit to align sales tools with Retool's aggressive AI/enterprise scaling motion",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "icp_3",
+      "kind": "icp",
+      "summary": "Pitch hook: 68 quota-carrying reps but no public GTM tooling disclosure suggests greenfield opportunity: positioning as 'AI-native RevOps for AppGen users building internal GTM automation'",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "icp_4",
+      "kind": "icp",
+      "summary": "Pitch hook: AWS strategic partnership (Dec 2025) signals enterprise go-to-market at scale; offer RevOps consulting to operationalize Agents within their own sales motion",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "signal_1",
+      "kind": "signal",
+      "summary": "[relevant_jd] retool.com (2026-05-30)",
+      "quote": "As a GTM Engineer, you will build technical solutions for GTM teams, improve internal tools, and experiment with AI to enhance workflows. You'll collaborate across departments, document best practices, and contribute to effective tool usage.\n\nRetool",
+      "source_url": "https://www.builtinnyc.com/company/retool/jobs",
+      "extra": {
+        "type": "relevant_jd",
+        "signal_date": "2026-05-30",
+        "confidence": 0.95
+      }
+    }
+  ],
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "You're hiring your first GTM Engineer \u2014 before that hire shapes your stack, a quick audit can prevent them inheriting technical debt on day one.",
+        "evidence_ids": [
+          "icp_2",
+          "signal_1"
+        ]
+      },
+      {
+        "text": "68 quota-carrying reps with no disclosed GTM tooling is a rare greenfield moment \u2014 what does your current RevOps stack actually look like under the hood?",
+        "evidence_ids": [
+          "icp_3"
+        ]
+      },
+      {
+        "text": "The AWS partnership signals you're pushing enterprise at scale now \u2014 most RevOps motions aren't built to operationalize that velocity. How is yours holding up?",
+        "evidence_ids": [
+          "icp_4"
+        ]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We're already building our own internal GTM tools \u2014 Retool is the product.",
+        "response": "That's exactly why the GTM Engineer JD is interesting \u2014 building internal tools is the plan, but the stack those tools sit on still needs architecture decisions. We're not replacing what you build; we're the layer underneath it."
+      },
+      {
+        "objection": "We just posted the GTM Engineer role \u2014 we want to let them define the stack.",
+        "response": "Totally fair. A pre-hire audit actually gives that person a clean brief to inherit rather than a discovery project. We can hand them findings, not problems."
+      },
+      {
+        "objection": "We don't have budget allocated for RevOps consulting right now.",
+        "response": "We'd start with a no-cost stack audit \u2014 no commitment. Given your AWS push and the enterprise scaling motion, we want to earn the right to a deeper conversation first."
+      }
+    ],
+    "open_with": "You posted the GTM Engineer role three weeks ago \u2014 I'm curious what problem finally made that hire feel urgent."
+  },
+  "critique": {
+    "iteration": 1,
+    "scores": {
+      "evidence_traceable": 10,
+      "length_compliance": 10,
+      "talking_point_provenance": 10,
+      "recency_genuine": 10,
+      "actionability": 9
+    },
+    "gaps": [],
+    "passed": true
+  },
+  "ara_schema_version": "1.0",
+  "sm_schema_version": "1.0",
+  "spend_total_usd": 0.016935
+}

@@ -1,8 +1,9 @@
 .env
 outputs/briefs/*
 !outputs/briefs/.gitkeep
-outputs/samples/*
-!outputs/samples/.gitkeep
+# outputs/samples/ holds the V1.0 published sample briefs (Vercel, Retool,
+# Anthropic) — checked in so they're visible without cloning + running.
+# outputs/briefs/ is the runtime output for ad-hoc runs (gitignored).
 outputs/replays/*
 !outputs/replays/.gitkeep
 .tmp/

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-06-09T12-57-12Z",
+  "input": {
+    "name": "Lindsey Grosser",
+    "company": "vercel.com",
+    "meeting_datetime": "2026-06-23T11:00:00-07:00",
+    "meeting_type": "discovery",
+    "role": "COO",
+    "prior_context_file": null
+  },
+  "evidence": [
+    {
+      "id": "icp_1",
+      "kind": "icp",
+      "summary": "ICP fit: 4.0 (Series F \u00b7 B2B SaaS - developer platform / AI infrastructure)",
+      "quote": null,
+      "source_url": null,
+      "extra": {
+        "score": 4.0,
+        "stage_guess": "Series F",
+        "sector_guess": "B2B SaaS - developer platform / AI infrastructure",
+        "disqualifiers_hit": [
+          "series-d-plus-legacy"
+        ],
+        "override_reasoning": "Series F is technically late-stage, but Vercel's public GTM strategy (COO thesis on GTM engineer role, Lead Agent for sales automation, AI Cloud positioning) and active GTM Engineer hiring directly align with Anderson's buyer-side ICP, overriding stage disqualifier."
+      }
+    },
+    {
+      "id": "icp_2",
+      "kind": "icp",
+      "summary": "Pitch hook: Vercel is hiring GTM Engineer to scale sales automation \u2014 Anderson can position as fractional/advisory GTM architecture partner for their evolving sales tooling stack and CRM/RevOps modernization.",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "icp_3",
+      "kind": "icp",
+      "summary": "Pitch hook: COO Jeanne Grosser (ex-Stripe CBO) is publicly evangelizing 'GTM engineer' as a new role; Vercel's own Lead Agent orchestrates sales workflows \u2014 Anderson can consult on how to architect and scale agentic GTM beyond their current infrastructure.",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "icp_4",
+      "kind": "icp",
+      "summary": "Pitch hook: Heavy Forward-Deployed Engineer and Solutions Architecture expansion (multiple regions) signals need for scalable customer technical engagement workflows \u2014 Anderson could audit their current sales engineering ops stack and propose modern data/automation foundation.",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    }
+  ],
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "Lindsey is publicly championing the GTM Engineer role \u2014 let's pressure-test what that architecture actually looks like at scale beyond Vercel's current Lead Agent setup.",
+        "evidence_ids": [
+          "icp_3"
+        ]
+      },
+      {
+        "text": "The open GTM Engineer hire signals a real gap: sales automation is growing faster than the tooling foundation beneath it \u2014 that's exactly where CRM/RevOps debt compounds silently.",
+        "evidence_ids": [
+          "icp_2"
+        ]
+      },
+      {
+        "text": "Expanding FDEs and SAs across multiple regions means customer technical engagement volume is outpacing current ops infrastructure \u2014 the workflows holding that together deserve a hard look.",
+        "evidence_ids": [
+          "icp_4"
+        ]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We're already building this in-house \u2014 our Lead Agent handles sales workflow orchestration.",
+        "response": "That's the right instinct, and it's a strong start. The question is what happens at the seams \u2014 between the agent, the CRM, and the humans running the loop. That's where we'd focus."
+      },
+      {
+        "objection": "We just hired for GTM Engineering \u2014 why bring in an outside advisor now?",
+        "response": "A new hire spends their first 90 days learning the system. An external architecture review gives them a foundation to build on, not rebuild from. These aren't in conflict."
+      },
+      {
+        "objection": "Lindsey owns GTM ops but the technical stack decisions sit with Engineering.",
+        "response": "Understood. This conversation is about the strategic layer \u2014 what to build toward. Lindsey's seat is exactly right for that. We can loop in technical stakeholders once there's a shared direction."
+      }
+    ],
+    "open_with": "Lindsey, you've been pretty vocal about the GTM Engineer concept \u2014 I'm curious where Vercel's own version of that is hitting its limits right now."
+  },
+  "critique": {
+    "iteration": 1,
+    "scores": {
+      "evidence_traceable": 10,
+      "length_compliance": 10,
+      "talking_point_provenance": 10,
+      "recency_genuine": 10,
+      "actionability": 9
+    },
+    "gaps": [],
+    "passed": true
+  },
+  "ara_schema_version": "1.0",
+  "sm_schema_version": "1.0",
+  "spend_total_usd": 0.016767
+}

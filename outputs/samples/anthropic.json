@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0",
+  "run_id": "2026-06-09T13-00-03Z",
+  "input": {
+    "name": "Head of GTM Strategy & Operations",
+    "company": "anthropic.com",
+    "meeting_datetime": "2026-06-24T10:00:00-08:00",
+    "meeting_type": "discovery",
+    "role": "Head of GTM Strategy & Operations",
+    "prior_context_file": null
+  },
+  "evidence": [
+    {
+      "id": "icp_1",
+      "kind": "icp",
+      "summary": "ICP fit: 0.0 (Series H / Pre-IPO \u00b7 AI / LLM provider (B2B SaaS platform))",
+      "quote": null,
+      "source_url": null,
+      "extra": {
+        "score": 0.0,
+        "stage_guess": "Series H / Pre-IPO",
+        "sector_guess": "AI / LLM provider (B2B SaaS platform)",
+        "disqualifiers_hit": [
+          "series-d-plus-legacy"
+        ],
+        "override_reasoning": ""
+      }
+    },
+    {
+      "id": "icp_2",
+      "kind": "icp",
+      "summary": "Pitch hook: Not in ICP: Anthropic is an AI model vendor / safety research org, not a B2B SaaS buyer of GTM services",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "icp_3",
+      "kind": "icp",
+      "summary": "Pitch hook: Not a RevOps modernization customer: company is a product/research-focused AI leader, not operating under RevOps/sales-led GTM framework",
+      "quote": null,
+      "source_url": null,
+      "extra": {}
+    },
+    {
+      "id": "signal_1",
+      "kind": "signal",
+      "summary": "[funding_round] anthropic.com (2026-02-12)",
+      "quote": "We have raised $30 billion in Series G funding led by GIC and Coatue, valuing Anthropic at $380 billion post-money.",
+      "source_url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+      "extra": {
+        "type": "funding_round",
+        "signal_date": "2026-02-12",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "signal_2",
+      "kind": "signal",
+      "summary": "[product_launch] anthropic.com (2026-04-16)",
+      "quote": "Our latest model, Claude Opus 4.7, is now generally available.",
+      "source_url": "https://www.anthropic.com/news/claude-opus-4-7",
+      "extra": {
+        "type": "product_launch",
+        "signal_date": "2026-04-16",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "signal_3",
+      "kind": "signal",
+      "summary": "[relevant_jd] anthropic.com (2026-05-25)",
+      "quote": "Head of GTM Systems @ Anthropic | General Catalyst Job Board",
+      "source_url": "https://jobs.generalcatalyst.com/companies/anthropic/jobs/69412390-head-of-gtm-systems",
+      "extra": {
+        "type": "relevant_jd",
+        "signal_date": "2026-05-25",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "signal_4",
+      "kind": "signal",
+      "summary": "[relevant_jd] anthropic.com (2026-06-05)",
+      "quote": "Manager of Solutions Architecture, Applied AI (Enterprise Tech) at Anthropic",
+      "source_url": "http://job-boards.greenhouse.io/anthropic/jobs/5222289008",
+      "extra": {
+        "type": "relevant_jd",
+        "signal_date": "2026-06-05",
+        "confidence": 0.8
+      }
+    }
+  ],
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "You're actively hiring a Head of GTM Systems \u2014 that tells me you're building GTM infrastructure from scratch. What does that stack look like today, and what's driving the urgency?",
+        "evidence_ids": [
+          "signal_3"
+        ]
+      },
+      {
+        "text": "The $30B Series G at a $380B valuation is a forcing function \u2014 GTM motion at that scale can't stay ad hoc. Where are the biggest operational gaps showing up right now?",
+        "evidence_ids": [
+          "signal_1"
+        ]
+      },
+      {
+        "text": "You're also hiring Solutions Architecture for Enterprise Tech right as Opus 4.7 ships \u2014 looks like enterprise go-to-market is accelerating. How is your GTM org structured to support that?",
+        "evidence_ids": [
+          "signal_2",
+          "signal_4"
+        ]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We're a product and research org \u2014 we don't buy GTM services from outside vendors.",
+        "response": "Totally fair \u2014 and the ICP fit here is low. I'm here to understand how you're building, not to sell a standard package. The GTM Systems hire and enterprise SA roles suggest something structural is forming. I'd rather learn what that is."
+      },
+      {
+        "objection": "We just closed $30B \u2014 we're building everything in-house, we don't need outside help.",
+        "response": "That scale of capital usually accelerates the exact gaps in-house teams haven't had time to solve. I'm not assuming you do \u2014 I'm here to find out which problems are still open and whether anything we do maps to them."
+      },
+      {
+        "objection": "We have a GTM Systems head search in progress \u2014 this conversation is premature until that's filled.",
+        "response": "That person inherits whatever foundation gets laid now. If there are decisions being made in the interim, it's worth stress-testing them before the hire owns them. Happy to make this a 20-minute scoping conversation, not a full pitch."
+      }
+    ],
+    "open_with": "You posted the Head of GTM Systems role three weeks ago \u2014 I'm curious what problem that hire is actually being asked to solve."
+  },
+  "critique": {
+    "iteration": 1,
+    "scores": {
+      "evidence_traceable": 10,
+      "length_compliance": 10,
+      "talking_point_provenance": 10,
+      "recency_genuine": 8,
+      "actionability": 9
+    },
+    "gaps": [],
+    "passed": true
+  },
+  "ara_schema_version": "1.0",
+  "sm_schema_version": "1.0",
+  "spend_total_usd": 0.019266
+}

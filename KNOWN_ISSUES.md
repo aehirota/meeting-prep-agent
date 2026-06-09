@@ -83,6 +83,35 @@ this if the proof becomes load-bearing for a specific Phase A loop.
   query_window_hash)` with 24h TTL. Cuts re-run cost. Defer until repeated
   same-company prep becomes a frequent pattern.
 
+## V1 sample fidelity disclosure (Vercel "Jeanne Grosser")
+
+The published Vercel sample brief in `outputs/samples/vercel.md` contains a
+factual error in its ICP evidence: pitch hook `icp_3` reads "COO Jeanne
+Grosser (ex-Stripe CBO)" — Vercel's COO is actually Lindsey Grosser. The
+input YAML correctly names Lindsey, and the synthesizer's §5 talking points
+correctly use Lindsey (it pulls from the input). But the icp evidence
+inherited from the Account Research Agent's subprocess output retains the
+wrong first name.
+
+This is a real-world demonstration of an architectural limitation:
+**subprocess composition propagates upstream factual errors without
+independent verification.** MPA's `evidence_traceable` clamp verifies §4
+signal quotes against live URLs (it caught zero hallucinations in the live
+run), but it does not re-verify ARA's pitch hook prose — that prose is
+generated reasoning, not URL-attributed quotes.
+
+**Why we left this in the public sample:**
+- It's a genuine portfolio demonstration of where MPA's clamps DO and DO NOT
+  reach. Pretending the brief is perfect would misrepresent the design.
+- The synthesizer correctly resolved the conflict in §5 (used Lindsey from
+  input, not Jeanne from ARA evidence) — so the brief's "what to say"
+  layer is still right.
+- A V1.1 enhancement could add a name-consistency check between input + ARA
+  evidence; flagged as `KNOWN_ISSUES` candidate for the next iteration.
+
+**For real meetings**, edit the brief before using. The rep is the last
+human check; MPA is not.
+
 ## Honest curation disclosures
 
 ### Replay scoring is self-graded
