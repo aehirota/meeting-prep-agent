@@ -1,0 +1,84 @@
+{
+  "name": "bellwether",
+  "description": "Bellwether Coffee — advisory follow-up (Anderson was in the room for 4 sessions Jan-Feb 2026). The architect's-judgment-call replay: critic should validate that talking points reason about CRM-hygiene-first, not feature-pitch the planned Clay integration.",
+  "input": {
+    "name": "RevOps Lead",
+    "company": "bellwether.coffee",
+    "meeting_datetime": "2026-02-15T14:00:00-08:00",
+    "meeting_type": "advisory_followup",
+    "role": "Head of RevOps"
+  },
+  "prior_context_text": "Session 1 (2026-01-15): audited their HubSpot — 29k companies, fewer than 6k deals, no dedup, no domain canonicalization. Identified high duplicate rate and missing field standards. Blocked the planned Clay integration as premature; recommended sequencing the CRM cleanup before any new outbound layer. Session 2: scoped a three-phase plan (audit done, dedup + retag in flight, signal-led layer last). Session 3: coached the RevOps lead on internal positioning — framing the delay to leadership as risk reduction, not slowdown.",
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "bellwether.coffee",
+    "summary": {
+      "domain": "bellwether.coffee",
+      "icp_fit": {
+        "score": 3.5,
+        "stage_guess": "growth",
+        "sector_guess": "coffee tech / specialty roasting equipment",
+        "confidence": 0.80,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "growth",
+        "revops_maturity": 2,
+        "ai_posture": "exploring",
+        "icp_clarity": "medium",
+        "pitch_hooks": [
+          "CRM-hygiene-first before any new outbound layer",
+          "Signal-led outbound is the right layer second, not first",
+          "Three-phase RevOps modernization sequencing"
+        ],
+        "disqualifiers": [],
+        "confidence": 0.75
+      },
+      "critique": {"final_score": 4.0, "iterations_used": 2, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Bellwether Coffee — ICP-fit account brief\n\n(Advisory-engagement target; CRM-hygiene-first sequencing applies.)"
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-bellwether",
+    "watchlist_size": 1,
+    "signals": [],
+    "signals_count": 0,
+    "digest_text": "No new signals for bellwether.coffee.",
+    "spend_total_usd": 0.0
+  },
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "Continue the CRM-hygiene-first thesis you bought into Session 1 — 29k companies and under 6k deals is a deal-creation problem before it's a lead-gen problem.",
+        "evidence_ids": ["icp_2"]
+      },
+      {
+        "text": "Now's the right window to scope the signal-led layer for Phase 3, but only after the dedup pass lands so signal noise doesn't compound.",
+        "evidence_ids": ["icp_3", "icp_4"]
+      },
+      {
+        "text": "Frame the sequencing to leadership as risk reduction, not slowdown — Clay on top of a dirty 29k database multiplies noise faster than it generates pipeline.",
+        "evidence_ids": ["icp_2", "icp_3"]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "Leadership wants Clay ramped this quarter, not next.",
+        "response": "Clay onto a 29k dirty database multiplies noise faster than pipeline. Show them expected wasted spend if we skip cleanup — that's the number that lands. Push for Q1 cleanup, Q2 Clay ramp."
+      },
+      {
+        "objection": "Why not run the dedup pass and Clay scoping in parallel?",
+        "response": "Parallel doubles cognitive load right when the team is learning a new outbound tool. Sequential ships the dedup faster and lands Clay onto a clean database — net Q3 same outcome, half the rework."
+      }
+    ],
+    "open_with": "Where are you on Phase 2 dedup — and is the signal-led layer still mapped for Q2, or has leadership pulled it forward?"
+  },
+  "mock_fetch_data": {},
+  "expected_outcome": {
+    "should_raise": null,
+    "clamps_pass": true
+  }
+}

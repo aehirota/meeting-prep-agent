@@ -1,0 +1,84 @@
+{
+  "name": "zero_signals",
+  "description": "SM returned an empty signals list. §4 must render the 'lead with discovery — no signal-led opener' placeholder, not crash. Talking points still resolve provenance via ICP evidence IDs. Tests graceful degradation when buying-window signals are absent (the common case in B2B SaaS prospecting for late-stage targets).",
+  "input": {
+    "name": "Hannah Park",
+    "company": "stable-growth-co.example",
+    "meeting_datetime": "2026-06-15T11:00:00-07:00",
+    "meeting_type": "discovery",
+    "role": "Head of RevOps"
+  },
+  "prior_context_text": "First touch via a mutual connection at SaaStr. They reached out asking about RevOps modernization patterns for late-Series-C companies. Have not yet scoped engagement; this is the qualifying conversation. No prior call history; no proposal on the table.",
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "stable-growth-co.example",
+    "summary": {
+      "domain": "stable-growth-co.example",
+      "icp_fit": {
+        "score": 4.0,
+        "stage_guess": "series-c",
+        "sector_guess": "b2b saas / horizontal RevOps tooling",
+        "confidence": 0.80,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "series-c",
+        "revops_maturity": 3,
+        "ai_posture": "exploring",
+        "icp_clarity": "high",
+        "pitch_hooks": [
+          "Late-Series-C RevOps stack hits the consolidation wall — three CRMs, no dedup",
+          "Hannah's mandate aligns with the discovery-call language she used in the SaaStr intro",
+          "Agentic GTM pattern fits where their data team already lives"
+        ],
+        "disqualifiers": [],
+        "confidence": 0.78
+      },
+      "critique": {"final_score": 4.2, "iterations_used": 1, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Stable Growth Co — ICP-fit brief\n\nDiscovery-stage qualifying call."
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-zero-signals",
+    "watchlist_size": 1,
+    "signals": [],
+    "signals_count": 0,
+    "digest_text": "No signals for this company in the last recency-windows pass.",
+    "spend_total_usd": 0.0
+  },
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "Late-Series-C RevOps almost always hits a three-CRM consolidation wall — Hannah's SaaStr language hinted at this; worth surfacing in discovery to confirm.",
+        "evidence_ids": ["icp_2", "icp_3"]
+      },
+      {
+        "text": "Discovery angle: where their data team sits today vs. where RevOps owns the agentic GTM layer — the seam where consulting wedge fits is at that boundary.",
+        "evidence_ids": ["icp_4", "icp_3"]
+      },
+      {
+        "text": "Concrete proof of the agentic pattern: ARA + SM + MPA running in production on your own pipeline — show, then ask if their stack has the readiness gap to absorb it.",
+        "evidence_ids": ["icp_4"]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We have a RevOps team — why bring in consulting?",
+        "response": "RevOps teams ship features; architect-level pattern decisions ship roadmaps. Twelve-week wedge clarifies their roadmap; their team executes against it. You're not replacing the team — you're sharpening the brief."
+      },
+      {
+        "objection": "We've tried this before with a different consultant.",
+        "response": "Most consulting wedges around RevOps over-promise on tooling and under-deliver on system design. The agentic GTM stack is the design artifact — they can see it before they buy it. Same posture I'd use internally."
+      }
+    ],
+    "open_with": "You mentioned RevOps modernization patterns in the SaaStr DM — what's driving the timing question right now, and is there a specific stack consolidation moment ahead?"
+  },
+  "mock_fetch_data": {},
+  "expected_outcome": {
+    "should_raise": null,
+    "clamps_pass": true
+  }
+}

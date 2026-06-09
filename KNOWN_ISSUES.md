@@ -8,21 +8,26 @@ and
 
 ## V1 status: in development
 
-The scaffold is structurally complete. Several nodes are Day-1 stubs that
-ship the contract but not the real implementation:
+Day 2 complete — synthesizer + critic + all four code-enforced clamps are real.
+Tier 1 offline goldens green in CI. Day 3 adds Tier 2 (live smoke) and Tier 3
+(manual replay scoring on real call notes).
 
-| Component | Status | When real |
-|---|---|---|
-| `nodes/loader.py` | Real | Day 1 |
-| `nodes/invoke_ara.py` | Real (subprocess + schema-pinned) | Day 1 |
-| `nodes/invoke_sm.py` | Real (subprocess + schema-pinned) | Day 1 |
-| `nodes/synthesizer.py` | **STUB** — returns placeholder sections | Day 2 |
-| `nodes/critic.py` | **STUB** — always passes | Day 2 |
-| `nodes/compiler.py` | Real (markdown + JSON sidecar) | Day 1 |
-| 4 code-enforced clamps | Not implemented | Day 2 |
-| Tier 1 eval suite (9 goldens) | Not implemented | Day 2 |
-| Tier 2 live smoke | Not implemented | Day 3 |
-| Tier 3 replay scoring | Not implemented | Day 3 |
+| Component | Status |
+|---|---|
+| `nodes/loader.py` | Real (Day 1) |
+| `nodes/invoke_ara.py` | Real (subprocess + schema-pinned, Day 1) |
+| `nodes/invoke_sm.py` | Real (subprocess + schema-pinned, Day 1) |
+| `nodes/synthesizer.py` | **Real** — Sonnet structured output via tool-use (Day 2) |
+| `nodes/critic.py` | **Real** — 3 code-enforced clamps + 2 Sonnet-judged dims (Day 2) |
+| `nodes/compiler.py` | Real (markdown + JSON sidecar, Day 1) |
+| Clamp 1: `evidence_traceable` | **Real** — httpx fetch + substring match (Day 2) |
+| Clamp 2: `length_compliance` | **Real** — word-count vs 300-650 band (Day 2) |
+| Clamp 3: `talking_point_provenance` | **Real** — every TP must cite a valid evidence_id (Day 2) |
+| Clamp 4: `spend_cap` | **Real** — `SpendTracker` charges optimistically (Day 2) |
+| Tier 1 eval suite (6 goldens — 3 replays + 3 edge cases) | **Real** — 22/22 tests pass in 180ms; the hallucinated-quote test confirms the clamp clamps (Day 2) |
+| Tier 1 public sample fixtures (Vercel/Retool/Anthropic) | Not implemented; rolled into Tier 2 live smoke instead — fixturing live LLM output for goldens is high-maintenance with low signal-over-Tier-2 |
+| Tier 2 live smoke | Not implemented (Day 3) |
+| Tier 3 replay scoring | Not implemented (Day 3) |
 
 `v1.0` ships only when all five gates pass — see [README.md](README.md).
 

@@ -1,0 +1,79 @@
+{
+  "name": "hallucinated_quote",
+  "description": "DELIBERATE FAILURE FIXTURE. SM signal claims a quote that does NOT appear at the source URL. The mock_fetch_data returns realistic page content but without the claimed snippet. evidence_traceable clamp MUST raise EvidenceTraceabilityFailed. If this test ever passes (no exception), the architectural commitment is broken — same posture as signal-monitor's hallucinated-snapshot test.",
+  "input": {
+    "name": "Test Prospect",
+    "company": "synthetic-corp.example",
+    "meeting_datetime": "2026-06-09T10:00:00-07:00",
+    "meeting_type": "discovery"
+  },
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "synthetic-corp.example",
+    "summary": {
+      "domain": "synthetic-corp.example",
+      "icp_fit": {
+        "score": 4.0,
+        "stage_guess": "series-b",
+        "sector_guess": "b2b saas",
+        "confidence": 0.80,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "series-b",
+        "revops_maturity": 3,
+        "ai_posture": "ai-native",
+        "icp_clarity": "high",
+        "pitch_hooks": ["Hiring signal triggers re-touch", "RevOps maturity matches consulting wedge"],
+        "disqualifiers": [],
+        "confidence": 0.80
+      },
+      "critique": {"final_score": 4.0, "iterations_used": 1, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Synthetic Corp — ICP-fit brief"
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-hallucinated",
+    "watchlist_size": 1,
+    "signals": [
+      {
+        "company_domain": "synthetic-corp.example",
+        "type": "relevant_jd",
+        "signal_date": "2026-05-25",
+        "source_url": "https://synthetic-corp.example/careers/gtm-engineer",
+        "evidence_quote": "We are urgently hiring a Senior GTM Engineer to lead AI-native pipeline architecture — this is a Q3 priority.",
+        "confidence": 0.95,
+        "raw_source": "tavily",
+        "role_title": "Senior GTM Engineer",
+        "role_title_normalized": "senior gtm engineer",
+        "location": "US Remote",
+        "job_id": null
+      }
+    ],
+    "signals_count": 1,
+    "digest_text": "1 signal",
+    "spend_total_usd": 0.10
+  },
+  "synthesized": {
+    "talking_points": [
+      {"text": "Your open GTM Engineer req signals an internal capability gap.", "evidence_ids": ["signal_1"]},
+      {"text": "Engagement timeline matches your Q3 priority.", "evidence_ids": ["signal_1"]},
+      {"text": "Revops maturity 3/5 aligns with the consulting wedge.", "evidence_ids": ["icp_1"]}
+    ],
+    "objections": [
+      {"objection": "Already in process with internal candidates.", "response": "Position consulting as the bridge until the hire lands — typical 9-month time to productivity. The architecture work doesn't wait for the headcount."},
+      {"objection": "Budget is allocated for the FTE.", "response": "Different line items. Consulting closes the immediate gap; the FTE comes online aligned to a working system rather than a blank slate."}
+    ],
+    "open_with": "Saw the GTM Engineer req posted last week — what's the priority horizon while the role is open?"
+  },
+  "mock_fetch_data": {
+    "https://synthetic-corp.example/careers/gtm-engineer": "Careers at Synthetic Corp. We are a B2B SaaS company building the future of work. View open positions below. Engineering. Sales. Operations. People & Culture. We are not currently hiring for the Senior GTM Engineer position; check back later. Equal opportunity employer. Apply via our jobs portal."
+  },
+  "expected_outcome": {
+    "should_raise": "EvidenceTraceabilityFailed",
+    "clamps_pass": false
+  }
+}

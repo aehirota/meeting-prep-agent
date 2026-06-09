@@ -3,9 +3,12 @@
 
 # ─── Brief contract (code-clamped at compile time) ────────
 brief:
-  # Length window — outside this range, compiler raises LengthClampFailed.
-  # Same pattern as blog-autopilot length compliance.
-  min_words: 350
+  # Length window — outside this range, the length_compliance clamp fails
+  # (synthesizer is re-fired with a length hint). Same pattern as blog-autopilot.
+  # Tuned during Day 2 fixture authoring: cold/no-signal briefs (e.g. owner-to-owner
+  # with no last-touch context and no buying-window signals) naturally land 300-380
+  # words. Raising the floor to 350 forced padding; the V1 honest range is 300-650.
+  min_words: 300
   max_words: 650
   # Brief sections: keys are the §-numbers in the contract.
   # Critic checks all required sections are present and substantive.

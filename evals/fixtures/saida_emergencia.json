@@ -1,0 +1,83 @@
+{
+  "name": "saida_emergencia",
+  "description": "Guilherme Mora @ Saída de Emergência — owner-to-owner consulting close (hospitality, São Paulo wine bar within Mora's R$36M-revenue restaurant group). No prior_context (cold introduction); no SM signals (hospitality / consumer-brand domain not well covered by SM's typed buying-window taxonomy). Tests the thinnest viable brief shape — must still land in length band.",
+  "input": {
+    "name": "Guilherme Mora",
+    "company": "saidademergencia.com.br",
+    "meeting_datetime": "2026-03-10T19:00:00-03:00",
+    "meeting_type": "owner_to_owner",
+    "role": "Owner / Group Principal"
+  },
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "saidademergencia.com.br",
+    "summary": {
+      "domain": "saidademergencia.com.br",
+      "icp_fit": {
+        "score": 4.0,
+        "stage_guess": "growth",
+        "sector_guess": "hospitality / specialty wine bar within a 5-venue restaurant group",
+        "confidence": 0.80,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "growth",
+        "revops_maturity": 1,
+        "ai_posture": "exploring",
+        "icp_clarity": "high",
+        "pitch_hooks": [
+          "Founder is personally handling reservations across a 5-venue R$36M-revenue group",
+          "Same B2B SaaS AI SDR architecture ports cleanly to hospitality (Delta Academy precedent)",
+          "Bar team stays in Airtable; AI runs in n8n — operational layer doesn't change for them"
+        ],
+        "disqualifiers": [],
+        "confidence": 0.78
+      },
+      "critique": {"final_score": 4.0, "iterations_used": 2, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Saída de Emergência — ICP-fit account brief\n\nFounder-time bottleneck applies."
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-saida",
+    "watchlist_size": 1,
+    "signals": [],
+    "signals_count": 0,
+    "digest_text": "No new public signals — hospitality / consumer brand domain not well covered by SM's typed taxonomy.",
+    "spend_total_usd": 0.0
+  },
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "You're personally taking reservations at SE while running four other venues — that's the founder-time bottleneck the WhatsApp AI agent solves, transposed from B2B SaaS to hospitality.",
+        "evidence_ids": ["icp_2", "icp_3"]
+      },
+      {
+        "text": "Same architecture that closed Delta Academy enrollment ports here: Z-API + OpenAI + Supabase + Airtable, your bar team's day-of view doesn't change at all.",
+        "evidence_ids": ["icp_3", "icp_4"]
+      },
+      {
+        "text": "Operational surface for the bar team stays Airtable — they don't touch the AI stack; you don't touch reservation WhatsApps after week 4.",
+        "evidence_ids": ["icp_4"]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "My team isn't technical and won't trust an AI handling our guests.",
+        "response": "Airtable is their entire view — same board they already use day-of. The AI runs in n8n; they see reservations the way they always have. No new tool for them to learn, nothing for them to debug."
+      },
+      {
+        "objection": "What if it misses a VIP or screws up a special-occasion request?",
+        "response": "Guest-flag system in Supabase. Anyone marked VIP routes immediately to you or the maître. AI handles standard intake only — and you'll review every borderline case during the first two weeks."
+      }
+    ],
+    "open_with": "Hit R$36M ARR at the group level — at that scale you can't keep personally taking reservations for SE, and that's exactly the founder-time problem AI SDR solves in hospitality."
+  },
+  "mock_fetch_data": {},
+  "expected_outcome": {
+    "should_raise": null,
+    "clamps_pass": true
+  }
+}

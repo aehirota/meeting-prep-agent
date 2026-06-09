@@ -1,0 +1,29 @@
+[project]
+name = "meeting-prep-agent"
+version = "0.1.0"
+description = "LangGraph agent that produces 1-page pre-meeting briefs by composing account-research-agent + signal-monitor via subprocess."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Anderson Hirota" }]
+keywords = ["langgraph", "anthropic", "claude", "gtm", "sales", "agents", "meeting-prep"]
+
+dependencies = [
+    "langgraph==0.2.61",
+    "anthropic==0.42.0",
+    "pydantic==2.10.4",
+    "python-dotenv==1.0.1",
+    "pyyaml==6.0.2",
+    "httpx==0.28.1",
+    "beautifulsoup4==4.12.3",
+    "resend==2.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["evals"]
+pythonpath = ["."]

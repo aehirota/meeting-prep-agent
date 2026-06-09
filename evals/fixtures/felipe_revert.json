@@ -1,0 +1,84 @@
+{
+  "name": "felipe_revert",
+  "description": "Felipe Assunção @ Revert — warm prior-client re-engagement. Anderson was in the room for both the R$500 entry call (Apollo list extraction) and the close call that became the R$15k AI-hunting-system engagement. Tests warm-relationship brief shape: prior_context heavy, talking points lean on prior delivery context.",
+  "input": {
+    "name": "Felipe Assunção",
+    "company": "revert.com.br",
+    "meeting_datetime": "2026-04-10T15:30:00-03:00",
+    "meeting_type": "re_engagement",
+    "role": "Partner"
+  },
+  "prior_context_text": "Felipe was the Monte Bravo client on the Sep-Nov 2025 R$17k recruiting-pipeline build (Apollo + n8n + Z-API + Supabase). Re-engaged Apr 2026 — entry was a R$500 Apollo list extraction (100 XP Wealth Services firms filtered by tenure, enriched with phone/WhatsApp, delivered as CSV). That same week he asked for the full R$15k AI-hunting system, modeled on the Monte Bravo logic but scoped to Revert's investment-advisor-consolidator context. Revert has an internal tech team that takes over post-handoff.",
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "revert.com.br",
+    "summary": {
+      "domain": "revert.com.br",
+      "icp_fit": {
+        "score": 4.2,
+        "stage_guess": "growth",
+        "sector_guess": "wealth management / advisor-consolidator (Brazil)",
+        "confidence": 0.85,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "growth",
+        "revops_maturity": 3,
+        "ai_posture": "ai-native",
+        "icp_clarity": "high",
+        "pitch_hooks": [
+          "Replicates the Monte Bravo recruiting logic adapted to Revert's M&A pipeline",
+          "Internal tech team takes over post-handoff — same model Felipe operated with at MB",
+          "AUM flow-through economics make ROI obvious — first acquisition covers full R$15k"
+        ],
+        "disqualifiers": [],
+        "confidence": 0.80
+      },
+      "critique": {"final_score": 4.5, "iterations_used": 1, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Revert — ICP-fit account brief\n\nWarm prior-client context applies."
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-felipe-revert",
+    "watchlist_size": 1,
+    "signals": [],
+    "signals_count": 0,
+    "digest_text": "No new public signals — internal Brazil broker-dealer market not well-covered by Exa/Tavily/Perplexity.",
+    "spend_total_usd": 0.0
+  },
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "Same architecture you bought into at Monte Bravo, retargeted to Revert: Apollo sourcing, AI classification, Z-API WhatsApp activation, Supabase state — your team operates post-handoff.",
+        "evidence_ids": ["icp_2"]
+      },
+      {
+        "text": "AUM flow-through means a single acquired advisor covers the entire R$15k — past that, every conversion is delta margin to Revert.",
+        "evidence_ids": ["icp_4"]
+      },
+      {
+        "text": "Two-phase rollout: Phase 1 (4 weeks) ships the system; Phase 2 (3 months light support) hands operations to your internal tech team — same lift-curve you saw with Monte Bravo.",
+        "evidence_ids": ["icp_3", "icp_2"]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "Our pipeline is different — Monte Bravo was recruiting advisors, Revert is acquiring firms.",
+        "response": "Same upstream — both qualify professionals via public profile, score on tenure plus AUM thresholds, and WhatsApp-activate. Acquisition mechanics are post-conversation; the system gets you the conversation."
+      },
+      {
+        "objection": "Can our team really pick it up after 4 weeks?",
+        "response": "Same handoff pattern as Monte Bravo — your team got documentation, runbooks, and one debug pass on the live system. Three months of light support after handoff catches the edge cases without re-renting me long-term."
+      }
+    ],
+    "open_with": "After the R$500 list — are you still anchored on the four-week build start, or has the M&A pipeline shifted what you need first?"
+  },
+  "mock_fetch_data": {},
+  "expected_outcome": {
+    "should_raise": null,
+    "clamps_pass": true
+  }
+}

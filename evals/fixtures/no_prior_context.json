@@ -1,0 +1,111 @@
+{
+  "name": "no_prior_context",
+  "description": "Cold first-touch with SM signals present but no prior_context_file. §2 must be omitted from the brief (not faked, not crashed). Tests that the brief composes cleanly when only ARA + SM are populated — the common case for first-touch discovery against a researched cold target.",
+  "input": {
+    "name": "Jordan Wells",
+    "company": "cold-target.example",
+    "meeting_datetime": "2026-06-20T09:00:00-07:00",
+    "meeting_type": "discovery",
+    "role": "VP Sales"
+  },
+  "ara_result": {
+    "schema_version": "1.0",
+    "domain": "cold-target.example",
+    "summary": {
+      "domain": "cold-target.example",
+      "icp_fit": {
+        "score": 4.5,
+        "stage_guess": "series-b",
+        "sector_guess": "b2b saas / sales-enablement platform",
+        "confidence": 0.85,
+        "disqualifiers_hit": [],
+        "override_reasoning": "",
+        "evidence": []
+      },
+      "gtm_maturity": {
+        "funding_stage": "series-b",
+        "revops_maturity": 3,
+        "ai_posture": "ai-native",
+        "icp_clarity": "high",
+        "pitch_hooks": [
+          "Series B sales-enablement vendors fit the agentic GTM positioning",
+          "Jordan's VP Sales role likely owns the buying decision for outbound systems"
+        ],
+        "disqualifiers": [],
+        "confidence": 0.82
+      },
+      "critique": {"final_score": 4.5, "iterations_used": 1, "unresolved_gaps": []}
+    },
+    "brief_markdown": "# Cold Target — ICP-fit brief"
+  },
+  "sm_result": {
+    "schema_version": "1.0",
+    "run_id": "test-no-prior",
+    "watchlist_size": 1,
+    "signals": [
+      {
+        "company_domain": "cold-target.example",
+        "type": "relevant_jd",
+        "signal_date": "2026-05-22",
+        "source_url": "https://cold-target.example/careers/gtm-engineer",
+        "evidence_quote": "We are scaling our GTM team and looking for a GTM Engineer with strong systems thinking.",
+        "confidence": 0.92,
+        "raw_source": "tavily",
+        "role_title": "GTM Engineer",
+        "role_title_normalized": "gtm engineer",
+        "location": "Remote (US)",
+        "job_id": null
+      },
+      {
+        "company_domain": "cold-target.example",
+        "type": "exec_move",
+        "signal_date": "2026-04-30",
+        "source_url": "https://cold-target.example/about/leadership",
+        "evidence_quote": "Jordan Wells joined as VP Sales in April 2026 to lead the next phase of growth.",
+        "confidence": 0.90,
+        "raw_source": "exa",
+        "role": "VP Sales",
+        "person_name": "Jordan Wells",
+        "move_kind": "hire"
+      }
+    ],
+    "signals_count": 2,
+    "digest_text": "2 signals",
+    "spend_total_usd": 0.10
+  },
+  "synthesized": {
+    "talking_points": [
+      {
+        "text": "Your open GTM Engineer requisition signals an internal capability gap — the role takes 6-9 months to land; the work doesn't wait that long.",
+        "evidence_ids": ["signal_1"]
+      },
+      {
+        "text": "You stepped in as VP Sales six weeks ago — first-90-day priorities usually anchor on what's broken in the outbound funnel, exactly where the agentic stack lands cleanest.",
+        "evidence_ids": ["signal_2"]
+      },
+      {
+        "text": "Engagement model: architect-led wedge (8-12 weeks), system handed to your team — same pattern that's running at three other Series-B sales platforms now.",
+        "evidence_ids": ["icp_2", "icp_3"]
+      }
+    ],
+    "objections": [
+      {
+        "objection": "We're already evaluating consultants — why a different conversation?",
+        "response": "Most consulting wedges sell process. This sells working systems — the architecture is shipped at the start of week one. Show me your shortlist and I'll tell you where the gap is honestly."
+      },
+      {
+        "objection": "Budget is locked for this quarter.",
+        "response": "Q3 scope conversation, not Q2 ask. Architect the wedge now while the GTM Engineer search runs in parallel; engagement starts when the budget cycle opens. You're paying for sequencing, not surprises."
+      }
+    ],
+    "open_with": "Saw your GTM Engineer req — six months to land that hire and the architecture decisions can't wait, especially with your first 90 days as VP Sales starting now."
+  },
+  "mock_fetch_data": {
+    "https://cold-target.example/careers/gtm-engineer": "Cold Target is hiring. We are scaling our GTM team and looking for a GTM Engineer with strong systems thinking. Responsibilities include designing outbound pipelines, automating lead enrichment, and partnering with sales leadership. Apply via our portal.",
+    "https://cold-target.example/about/leadership": "Cold Target leadership team. CEO: Pat Singer. Jordan Wells joined as VP Sales in April 2026 to lead the next phase of growth. CTO: Riley Cho. All bios available."
+  },
+  "expected_outcome": {
+    "should_raise": null,
+    "clamps_pass": true
+  }
+}
